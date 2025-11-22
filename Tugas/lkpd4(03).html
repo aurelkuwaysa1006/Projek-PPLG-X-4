@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <font color="pink"><h3>Data Waktu</h3></font>
+    <font color="pink"></font> 
+
+    <label>Jam:</label>
+    <input type="text" id="Jam" name="Jam"><br><br>
+    <label>Menit:</label>
+    <input type="text" id="Menit" name="Menit"><br><br>
+    <label>Detik:</label>       
+    <input type="text" id="Detik" name="Detik"><br><br>
+    <button type="button" onclick="tampilkanWaktu()">Tampilkan Waktu</button>
+    <p id="tampilWaktu"></p>
+
+    <script>
+
+      function tampilkanWaktu() {
+      let Jam = parseInt(document.getElementById("Jam").value)
+      let Menit = parseInt(document.getElementById("Menit").value)
+      let Detik = parseInt(document.getElementById("Detik").value) + 1
+        
+    if (detik == 60) {
+    detik = 0;
+    menit = menit + 1;
+    }
+
+    if (menit == 60) {
+    menit = 0;
+    jam = jam + 1;
+    }
+
+    if (jam == 24) {
+    jam = 0;
+    }
+        
+    document.getElementById("tampilkanWaktu").innerHTML =
+    "Waktu sekarang adalah " + Jam + " : " + Menit + " : " + Detik;
+}
+</script>
+    
+</body>
+</html>

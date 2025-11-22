@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 4 No 3</title>
+</head>
+
+<body>
+    <font color="pink">
+        <h2>Data Waktu</h2>
+    </font>
+    <font color="pink"></font>
+
+    <label for="Jam">Jam :</label>
+    <input type="number" id="Jam"><br>
+
+    <label for="Menit">Menit :</label>
+    <input type="number" id="Menit"><br>
+
+    <label for="Detik">Detik :</label>
+    <input type="number" id="Detik"><br>
+    <br>
+
+    <button onclick="Tampilkan()">Tampilkan</button><br>
+    <div id="Hasil"></div>
+
+
+    <script>
+        function Tampilkan() {
+
+            let Jam = parseInt(document.getElementById("Jam").value)
+            let Menit = parseInt(document.getElementById("Menit").value)
+            let Detik = parseInt(document.getElementById("Detik").value) + 1
+
+            if (Detik == 60){
+                Detik = 0,
+                Menit = Menit + 1;
+            }
+
+            if (Menit == 60){
+                Menit = 0,
+                Jam = Jam + 1;
+            }
+
+            if (Jam == 24){
+                Jam = 0;
+            }
+
+            document.getElementById("Hasil").innerHTML ="Waktu sekarang adalah " + Jam + 
+            " : " + Menit + " : " + Detik; 
+}
+</script>
+</body>
+</html>

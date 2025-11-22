@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>To-Do List</title>
+
+<style>
+
+    .profile {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 80%;
+        display: block;
+        margin: 20px auto;
+        border: 6px solid #F0F1C5;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #fde2e4;
+        padding: 20px;
+    }
+
+    .container {
+        width: 350px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin: auto;
+    }
+
+    input {
+        width: 75%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #c9ada7;
+        background: #f8edeb;
+        color: #8a5a5a;
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        background: #CBDCEB;
+        color: #5a5a5a;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    ul {
+        margin-top: 20px;
+        padding: 0;
+    }
+
+    li {
+        list-style: none;
+        background: #F1F3E0;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        color: #634b4b;
+    }
+
+    .delete-btn {
+        background: #A2AF9B;
+        color: white;
+        border: none;
+        padding: 5px 8px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="foto-aku.jpg.jpeg" alt="Foto Aku" class="profile">
+
+    <h2>To-Do List Urel</h2>
+
+    <input type="text" id="taskInput" placeholder="Tambahkan tugas..." />
+    <button onclick="Tambahkan()">Tambah</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function Tambahkan() {
+        const taskInput = document.getElementById("taskInput");
+        const taskList = document.getElementById("taskList");
+
+        if (taskInput.value.trim() === "") {
+            alert("Tugas tidak boleh kosong!");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${taskInput.value}
+            <button class="delete-btn" onclick="removeTask(this)">Hapus</button>
+        `;
+
+        taskList.appendChild(li);
+        taskInput.value = "";
+    }
+
+    function removeTask(button) {
+        button.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>
